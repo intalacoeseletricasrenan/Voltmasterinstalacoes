@@ -1,0 +1,1030 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltMaster | Instalações Elétricas e Materiais Profissionais</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fontes Plus Jakarta Sans e Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Ícones Lucide via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#F8F9FA] text-zinc-900 font-sans antialiased selection:bg-amber-300 selection:text-zinc-950">
+
+    <!-- Notificação Toast -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Faixa Superior Comercial (Estilo Loja Física / Distribuidora Real) -->
+    <div class="bg-zinc-950 text-zinc-300 text-xs border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+            <div class="flex items-center gap-4 truncate">
+                <span class="flex items-center gap-1.5 text-amber-400 font-medium">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                    Materiais Certificados INMETRO e NBR 5410
+                </span>
+                <span class="hidden md:inline text-zinc-600">|</span>
+                <span class="hidden md:inline">Entrega expressa na Grande SP para pedidos até às 14h</span>
+            </div>
+            <div class="flex items-center gap-4 shrink-0 font-medium">
+                <span class="text-zinc-400">CREA-SP 50694821-0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cabeçalho Principal -->
+    <header class="sticky top-0 z-40 bg-white border-b border-zinc-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-6">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 shrink-0">
+                    <div class="w-10 h-10 bg-zinc-950 text-amber-400 rounded-lg flex items-center justify-center">
+                        <i data-lucide="zap" class="w-5 h-5 fill-current"></i>
+                    </div>
+                    <div>
+                        <span class="font-display text-xl font-extrabold tracking-tight text-zinc-950 block leading-none">VoltMaster</span>
+                        <span class="text-[11px] text-zinc-500 font-medium">Elétrica & Automação</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-600">
+                    <a href="#servicos" class="hover:text-zinc-950 transition-colors">Obras & Serviços</a>
+                    <a href="#loja" class="hover:text-zinc-950 transition-colors">Materiais Elétricos</a>
+                    <a href="#dimensionamento" class="hover:text-zinc-950 transition-colors">Tabela & Cálculo</a>
+                    <a href="#orcamento" class="hover:text-zinc-950 transition-colors">Pedido & Orçamento</a>
+                </nav>
+
+                <!-- Ações -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart()" aria-label="Abrir carrinho" class="relative px-3.5 py-2.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-900 rounded-lg transition-colors flex items-center gap-2 text-sm font-semibold">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Lista de Compra</span>
+                        <span id="cart-badge" class="bg-amber-500 text-zinc-950 text-xs font-bold px-2 py-0.5 rounded-md">0</span>
+                    </button>
+
+                    <button onclick="toggleMobileMenu()" aria-label="Abrir menu" class="lg:hidden p-2.5 bg-zinc-100 hover:bg-zinc-200 rounded-lg text-zinc-800">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-zinc-200 px-4 pt-2 pb-5 space-y-1">
+            <a href="#servicos" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-zinc-100 font-medium text-sm">Obras & Serviços</a>
+            <a href="#loja" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-zinc-100 font-medium text-sm">Materiais Elétricos</a>
+            <a href="#dimensionamento" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-zinc-100 font-medium text-sm">Tabela & Cálculo</a>
+            <a href="#orcamento" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-zinc-100 font-medium text-sm">Pedido & Orçamento</a>
+        </div>
+    </header>
+
+    <!-- Hero Assimétrico e Editorial (Sem gradiente genérico de IA) -->
+    <section id="inicio" class="bg-white border-b border-zinc-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-600 bg-zinc-100 px-3 py-1.5 rounded-md">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                        Execução Técnica e Distribuição de Materiais
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-950 leading-[1.12]">
+                        Instalações elétricas dentro da norma e materiais originais de fábrica.
+                    </h1>
+                    <p class="text-zinc-600 text-base sm:text-lg leading-relaxed">
+                        Atendemos reformas residenciais, galpões industriais e condomínios em São Paulo. Compre cabos, disjuntores e painéis direto do nosso estoque com garantia de procedência.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                        <a href="#loja" class="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold px-6 py-3.5 rounded-lg transition-colors text-sm sm:text-base">
+                            Ver Catálogo e Preços
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#orcamento" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-zinc-50 text-zinc-900 font-semibold px-6 py-3.5 rounded-lg border border-zinc-300 transition-colors text-sm sm:text-base">
+                            Solicitar Orçamento
+                        </a>
+                    </div>
+
+                    <!-- Marcas homologadas (dá credibilidade real de loja do ramo) -->
+                    <div class="pt-6 border-t border-zinc-200">
+                        <p class="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-3">Distribuidor Autorizado das Marcas</p>
+                        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-display font-bold text-zinc-500">
+                            <span>SCHNEIDER</span>
+                            <span>WEG</span>
+                            <span>PRYSMIAN</span>
+                            <span>SIL</span>
+                            <span>CLAMPER</span>
+                            <span>TRAMONTINA</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fotografia Real com Legenda de Obra -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-2xl overflow-hidden border border-zinc-200 bg-zinc-100">
+                        <img 
+                            src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1000&q=85" 
+                            alt="Montagem de quadro elétrico trifásico com barramentos isolados" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/900x620/e4e4e7/18181b?text=Montagem+de+Quadro+Trifasico';"
+                            class="w-full h-[360px] sm:h-[440px] object-cover"
+                        >
+                        <div class="bg-white/95 backdrop-blur-xs border-t border-zinc-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <p class="text-xs font-bold text-zinc-950">QDC Trifásico 125A — Obra Comercial Pinheiros</p>
+                                <p class="text-xs text-zinc-500">Barramento pente, IDR tetrapolar WEG e DPS Clamper Classe II.</p>
+                            </div>
+                            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md self-start sm:self-center shrink-0">
+                                NBR 5410 / ART Emitida
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Serviços (Layout Editorial em Lista Técnica, sem 6 cards iguais) -->
+    <section id="servicos" class="py-16 lg:py-24 bg-[#F8F9FA]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Coluna Esquerda Fixa -->
+                <div class="lg:col-span-4 space-y-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Engenharia Aplicada</span>
+                    <h2 class="font-display text-3xl font-extrabold text-zinc-950 leading-tight">
+                        Serviços executados por equipe própria
+                    </h2>
+                    <p class="text-zinc-600 text-sm leading-relaxed">
+                        Não terceirizamos mão de obra. Nossos eletricistas possuem certificação NR-10 e NR-35, ferramentas isoladas e supervisão direta de engenheiro eletricista.
+                    </p>
+                    <div class="p-4 bg-white rounded-xl border border-zinc-200 space-y-2">
+                        <p class="text-xs font-bold text-zinc-900">Vantagem Obra + Material:</p>
+                        <p class="text-xs text-zinc-600 leading-relaxed">
+                            Fechando a instalação conosco, você paga preço de atacado nos cabos e disjuntores e só paga pelo que for efetivamente utilizado na obra.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Lista Estruturada -->
+                <div class="lg:col-span-8 divide-y divide-zinc-200 bg-white rounded-2xl border border-zinc-200">
+                    <!-- Item 1 -->
+                    <div class="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-zinc-50/70 transition-colors">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-xs font-mono font-bold text-zinc-400">01</span>
+                                <h3 class="font-display font-bold text-lg text-zinc-950">Montagem e Retrofit de Quadros (QDC e QGBT)</h3>
+                            </div>
+                            <p class="text-sm text-zinc-600 leading-relaxed">
+                                Substituição de caixas antigas com fusíveis ou disjuntores NEMA por quadros padrão DIN com divisão de circuitos, DR contra choques e DPS contra raios.
+                            </p>
+                        </div>
+                        <button type="button" onclick="preencherServicoOrcamento('Montagem e Retrofit de Quadros (QDC e QGBT)')" class="shrink-0 self-start sm:self-center text-xs font-bold text-zinc-950 bg-zinc-100 hover:bg-amber-400 px-3.5 py-2 rounded-lg transition-colors">
+                            Orçar Serviço
+                        </button>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-zinc-50/70 transition-colors">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-xs font-mono font-bold text-zinc-400">02</span>
+                                <h3 class="font-display font-bold text-lg text-zinc-950">Carregadores de Veículos Elétricos (Wallbox)</h3>
+                            </div>
+                            <p class="text-sm text-zinc-600 leading-relaxed">
+                                Análise de disponibilidade de carga do imóvel ou condomínio, passagem de linha dedicada desde o medidor e instalação de proteção exclusiva Tipo B.
+                            </p>
+                        </div>
+                        <button type="button" onclick="preencherServicoOrcamento('Instalação de Carregador Wallbox')" class="shrink-0 self-start sm:self-center text-xs font-bold text-zinc-950 bg-zinc-100 hover:bg-amber-400 px-3.5 py-2 rounded-lg transition-colors">
+                            Orçar Serviço
+                        </button>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-zinc-50/70 transition-colors">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-xs font-mono font-bold text-zinc-400">03</span>
+                                <h3 class="font-display font-bold text-lg text-zinc-950">Reforma Elétrica Completa e Aumento de Carga</h3>
+                            </div>
+                            <p class="text-sm text-zinc-600 leading-relaxed">
+                                Troca integral de fiação rígida ou ressecada, passagem de novos pontos para ar-condicionado e cooktop, e adequação de entrada Enel.
+                            </p>
+                        </div>
+                        <button type="button" onclick="preencherServicoOrcamento('Reforma Elétrica Completa e Aumento de Carga')" class="shrink-0 self-start sm:self-center text-xs font-bold text-zinc-950 bg-zinc-100 hover:bg-amber-400 px-3.5 py-2 rounded-lg transition-colors">
+                            Orçar Serviço
+                        </button>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-zinc-50/70 transition-colors">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-xs font-mono font-bold text-zinc-400">04</span>
+                                <h3 class="font-display font-bold text-lg text-zinc-950">Infraestrutura Comercial, Galpões e Laudos</h3>
+                            </div>
+                            <p class="text-sm text-zinc-600 leading-relaxed">
+                                Eletrocalhas aparentes, iluminação industrial High Bay, automação de iluminação, termografia de painéis e emissão de laudo técnico com ART.
+                            </p>
+                        </div>
+                        <button type="button" onclick="preencherServicoOrcamento('Infraestrutura Comercial, Galpões e Laudos')" class="shrink-0 self-start sm:self-center text-xs font-bold text-zinc-950 bg-zinc-100 hover:bg-amber-400 px-3.5 py-2 rounded-lg transition-colors">
+                            Orçar Serviço
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catálogo de Materiais Elétricos (Loja) -->
+    <section id="loja" class="py-16 lg:py-24 bg-white border-t border-zinc-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Pronta Entrega</span>
+                    <h2 class="font-display text-3xl font-extrabold text-zinc-950 mt-1">Catálogo de Materiais Elétricos</h2>
+                </div>
+                <div class="w-full md:w-80 relative">
+                    <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="search-input" oninput="filtrarProdutos()" placeholder="Buscar cabo, disjuntor, marca..." class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-[#F8F9FA] border border-zinc-300 focus:outline-none focus:border-zinc-950 text-sm">
+                </div>
+            </div>
+
+            <!-- Filtros por Categoria -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="selecionarCategoria('todos')" data-cat="todos" class="cat-btn active bg-zinc-950 text-white px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors">Todos os Itens</button>
+                <button onclick="selecionarCategoria('fios')" data-cat="fios" class="cat-btn bg-zinc-100 text-zinc-700 hover:bg-zinc-200 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors">Fios e Cabos</button>
+                <button onclick="selecionarCategoria('protecao')" data-cat="protecao" class="cat-btn bg-zinc-100 text-zinc-700 hover:bg-zinc-200 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors">Disjuntores e Quadros</button>
+                <button onclick="selecionarCategoria('iluminacao')" data-cat="iluminacao" class="cat-btn bg-zinc-100 text-zinc-700 hover:bg-zinc-200 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors">Iluminação LED</button>
+                <button onclick="selecionarCategoria('acabamento')" data-cat="acabamento" class="cat-btn bg-zinc-100 text-zinc-700 hover:bg-zinc-200 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors">Tomadas e Automação</button>
+                <button onclick="selecionarCategoria('ferramentas')" data-cat="ferramentas" class="cat-btn bg-zinc-100 text-zinc-700 hover:bg-zinc-200 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors">Ferramentas e Instrumentos</button>
+            </div>
+
+            <!-- Grid de Produtos -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+
+            <!-- Estado Vazio -->
+            <div id="empty-products" class="hidden text-center py-14 bg-[#F8F9FA] rounded-xl border border-zinc-200">
+                <p class="font-bold text-zinc-800 text-sm">Nenhum material encontrado com esse filtro.</p>
+                <p class="text-xs text-zinc-500 mt-1">Tente buscar por outra bitola, amperagem ou marca.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculadora Técnica NBR 5410 -->
+    <section id="dimensionamento" class="py-16 lg:py-24 bg-[#F8F9FA] border-t border-zinc-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white border border-zinc-200 rounded-2xl p-6 sm:p-10 space-y-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Referência NBR 5410</span>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-zinc-950 mt-1">Calculadora de Bitola e Disjuntor</h2>
+                    <p class="text-zinc-600 text-sm mt-2">
+                        Estime rapidamente a corrente nominal, o disjuntor termomagnético e a seção mínima do condutor de cobre para circuitos individuais.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    <div>
+                        <label for="calc-watts" class="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Potência do Equipamento (Watts)</label>
+                        <input type="number" id="calc-watts" value="5500" min="10" max="50000" oninput="calcularCircuito()" class="w-full px-3.5 py-2.5 rounded-lg bg-[#F8F9FA] border border-zinc-300 focus:outline-none focus:border-zinc-950 text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Tensão da Rede</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="btn-127v" onclick="setTensao(127)" class="py-2.5 rounded-lg border border-zinc-300 bg-white text-zinc-600 font-semibold text-xs transition-colors">127V (Fase + Neutro)</button>
+                            <button type="button" id="btn-220v" onclick="setTensao(220)" class="py-2.5 rounded-lg border border-zinc-950 bg-zinc-950 text-white font-semibold text-xs transition-colors">220V (Bifásico/F+N)</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 pt-2">
+                    <div class="bg-[#F8F9FA] p-3.5 rounded-lg border border-zinc-200">
+                        <span class="text-[11px] text-zinc-500 block">Corrente</span>
+                        <span id="res-corrente" class="font-display text-base sm:text-lg font-extrabold text-zinc-950">25.0 A</span>
+                    </div>
+                    <div class="bg-[#F8F9FA] p-3.5 rounded-lg border border-zinc-200">
+                        <span class="text-[11px] text-zinc-500 block">Disjuntor</span>
+                        <span id="res-disjuntor" class="font-display text-base sm:text-lg font-extrabold text-amber-600">32A Curva C</span>
+                    </div>
+                    <div class="bg-[#F8F9FA] p-3.5 rounded-lg border border-zinc-200">
+                        <span class="text-[11px] text-zinc-500 block">Cabo Cobre</span>
+                        <span id="res-cabo" class="font-display text-base sm:text-lg font-extrabold text-emerald-700">4,0 mm²</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Pedido e Orçamento (Formulário para Informações do Cliente) -->
+    <section id="orcamento" class="py-16 lg:py-24 bg-white border-t border-zinc-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Coluna de Informações -->
+                <div class="lg:col-span-5 space-y-5">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Atendimento Técnico e Comercial</span>
+                    <h2 class="font-display text-3xl font-extrabold text-zinc-950 leading-tight">
+                        Faça seu pedido ou solicite um orçamento
+                    </h2>
+                    <p class="text-zinc-600 text-sm leading-relaxed">
+                        Preencha seus dados ao lado para cotar uma lista de materiais elétricos, agendar uma visita técnica ou enviar sua planta/projeto para levantamento.
+                    </p>
+
+                    <div class="space-y-3 pt-2">
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-[#F8F9FA] border border-zinc-200">
+                            <i data-lucide="file-spreadsheet" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="text-xs font-bold text-zinc-900">Cotação Rápida de Lista</p>
+                                <p class="text-xs text-zinc-600 mt-0.5">Se você já adicionou itens no carrinho da loja, pode incluí-los automaticamente no formulário.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3.5 rounded-xl bg-[#F8F9FA] border border-zinc-200">
+                            <i data-lucide="clipboard-check" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                            <div>
+                                <p class="text-xs font-bold text-zinc-900">Orçamento de Mão de Obra</p>
+                                <p class="text-xs text-zinc-600 mt-0.5">Proposta detalhada com cronograma, memorial descritivo e opção de fornecimento dos materiais.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário de Dados do Cliente -->
+                <div class="lg:col-span-7 bg-[#F8F9FA] border border-zinc-200 rounded-2xl p-6 sm:p-8">
+                    <form id="quote-form" onsubmit="enviarSolicitacaoOrcamento(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="cliente-nome" class="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Nome Completo / Razão Social *</label>
+                                <input type="text" id="cliente-nome" required placeholder="Ex: Carlos Andrade" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-zinc-950 text-sm">
+                            </div>
+                            <div>
+                                <label for="cliente-documento" class="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">CPF ou CNPJ *</label>
+                                <input type="text" id="cliente-documento" required placeholder="000.000.000-00" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-zinc-950 text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="cliente-telefone" class="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Telefone / WhatsApp *</label>
+                                <input type="tel" id="cliente-telefone" required placeholder="(11) 99999-9999" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-zinc-950 text-sm">
+                            </div>
+                            <div>
+                                <label for="cliente-email" class="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">E-mail *</label>
+                                <input type="email" id="cliente-email" required placeholder="seuemail@exemplo.com.br" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-zinc-950 text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="sm:col-span-2">
+                                <label for="cliente-endereco" class="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Endereço da Obra ou Entrega *</label>
+                                <input type="text" id="cliente-endereco" required placeholder="Rua, número, complemento e bairro" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-zinc-950 text-sm">
+                            </div>
+                            <div>
+                                <label for="cliente-cidade" class="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Cidade / CEP *</label>
+                                <input type="text" id="cliente-cidade" required placeholder="São Paulo - 00000-000" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-zinc-950 text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="cliente-tipo" class="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Tipo de Pedido / Serviço *</label>
+                                <select id="cliente-tipo" required class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-zinc-950 text-sm font-medium text-zinc-800">
+                                    <option value="Pedido de Materiais Elétricos">Pedido de Materiais Elétricos (Loja)</option>
+                                    <option value="Orçamento de Instalação / Serviço Elétrico">Orçamento de Instalação / Serviço Elétrico</option>
+                                    <option value="Obra Completa (Material + Mão de Obra)">Obra Completa (Material + Mão de Obra)</option>
+                                    <option value="Montagem e Retrofit de Quadros (QDC e QGBT)">Montagem e Retrofit de Quadros (QDC e QGBT)</option>
+                                    <option value="Instalação de Carregador Wallbox">Instalação de Carregador Wallbox</option>
+                                    <option value="Reforma Elétrica Completa e Aumento de Carga">Reforma Elétrica Completa e Aumento de Carga</option>
+                                    <option value="Infraestrutura Comercial, Galpões e Laudos">Infraestrutura Comercial, Galpões e Laudos</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="cliente-pagamento" class="block text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1.5">Preferência de Pagamento</label>
+                                <select id="cliente-pagamento" class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-zinc-950 text-sm font-medium text-zinc-800">
+                                    <option value="PIX (5% de desconto nos materiais)">PIX (5% de desconto nos materiais)</option>
+                                    <option value="Cartão de Crédito (até 6x sem juros)">Cartão de Crédito (até 6x sem juros)</option>
+                                    <option value="Boleto Faturado (Pessoa Jurídica)">Boleto Faturado (Pessoa Jurídica)</option>
+                                    <option value="A combinar após visita técnica">A combinar após visita técnica</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="cliente-detalhes" class="block text-xs font-bold text-zinc-700 uppercase tracking-wider">Descrição do Projeto ou Lista de Materiais *</label>
+                                <button type="button" onclick="importarCarrinhoParaFormulario()" class="text-xs font-bold text-amber-700 hover:text-amber-600 underline">
+                                    + Importar itens da minha lista
+                                </button>
+                            </div>
+                            <textarea id="cliente-detalhes" rows="4" required placeholder="Descreva os serviços desejados, metragens, lista de cabos/disjuntores ou melhor horário para entrega/visita..." class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-zinc-950 text-sm"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-lg bg-zinc-950 hover:bg-amber-500 text-white hover:text-zinc-950 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Enviar Pedido / Solicitar Orçamento
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé Limpo -->
+    <footer class="bg-zinc-950 text-zinc-400 py-10 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <span class="font-display font-bold text-white text-sm">VoltMaster Engenharia e Materiais Elétricos Ltda.</span>
+                <span class="block sm:inline sm:ml-2 text-zinc-500">CNPJ 65.587.173/0001-01</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="#servicos" class="hover:text-white transition-colors">Serviços</a>
+                <a href="#loja" class="hover:text-white transition-colors">Catálogo</a>
+                <a href="#dimensionamento" class="hover:text-white transition-colors">Cálculo Técnico</a>
+                <a href="#orcamento" class="hover:text-white transition-colors">Orçamento</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Drawer Lateral do Carrinho -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-zinc-950/50 z-50 hidden"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-200 flex flex-col">
+        <div class="p-5 bg-zinc-950 text-white flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-400"></i>
+                <h3 class="font-display font-bold text-base">Lista de Materiais</h3>
+            </div>
+            <button onclick="toggleCart()" aria-label="Fechar carrinho" class="p-1.5 rounded-lg hover:bg-zinc-800 text-zinc-400 hover:text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+        <div class="p-5 bg-zinc-50 border-t border-zinc-200 space-y-4">
+            <!-- Dados Rápidos do Cliente no Pedido -->
+            <div id="cart-customer-fields" class="space-y-2 pt-1">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Seus Dados para o Pedido</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="cart-nome" placeholder="Nome completo *" class="w-full px-3 py-2 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-zinc-950 text-xs">
+                    <input type="text" id="cart-documento" placeholder="CPF / CNPJ *" class="w-full px-3 py-2 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-zinc-950 text-xs">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="tel" id="cart-telefone" placeholder="Telefone / WhatsApp *" class="w-full px-3 py-2 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-zinc-950 text-xs">
+                    <input type="email" id="cart-email" placeholder="E-mail *" class="w-full px-3 py-2 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-zinc-950 text-xs">
+                </div>
+                <input type="text" id="cart-endereco" placeholder="Endereço de entrega, bairro e cidade *" class="w-full px-3 py-2 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-zinc-950 text-xs">
+                <select id="cart-pagamento" class="w-full px-3 py-2 rounded-lg bg-white border border-zinc-300 focus:outline-none focus:border-zinc-950 text-xs font-medium text-zinc-800">
+                    <option value="PIX na entrega / chave">Pagamento: PIX</option>
+                    <option value="Cartão de Crédito">Pagamento: Cartão de Crédito</option>
+                    <option value="Boleto Faturado CNPJ">Pagamento: Boleto Faturado (CNPJ)</option>
+                </select>
+            </div>
+
+            <div class="space-y-1.5 text-sm pt-2 border-t border-zinc-200">
+                <div class="flex justify-between text-zinc-600">
+                    <span>Materiais:</span>
+                    <span id="cart-subtotal" class="font-semibold">R$ 0,00</span>
+                </div>
+                <div class="flex justify-between text-zinc-600">
+                    <span>Entrega (Grátis acima de R$ 350):</span>
+                    <span id="cart-shipping" class="font-semibold text-emerald-700">Grátis</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-zinc-950 pt-2 border-t border-zinc-200">
+                    <span>Total Estimado:</span>
+                    <span id="cart-total">R$ 0,00</span>
+                </div>
+            </div>
+
+            <button onclick="finalizarPedido()" id="checkout-btn" class="w-full py-3.5 px-5 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-50 disabled:cursor-not-allowed text-zinc-950 font-bold text-sm transition-colors">
+                Finalizar Pedido com Meus Dados
+            </button>
+        </div>
+    </aside>
+
+    <!-- Modal de Confirmação -->
+    <div id="order-modal" class="fixed inset-0 bg-zinc-950/60 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-xl space-y-5">
+            <div class="flex items-center gap-3 text-emerald-700">
+                <i data-lucide="check-circle-2" class="w-7 h-7"></i>
+                <h3 id="modal-title" class="font-display text-xl font-extrabold text-zinc-950">Solicitação Confirmada</h3>
+            </div>
+            <p id="modal-description" class="text-zinc-600 text-sm leading-relaxed">
+                O protocolo <strong id="order-number" class="text-zinc-950">#VM-0000</strong> foi registrado com sucesso.
+            </p>
+            <div id="order-summary-box" class="bg-zinc-50 border border-zinc-200 rounded-xl p-4 text-xs text-zinc-700 space-y-1.5 max-h-52 overflow-y-auto"></div>
+            <button onclick="fecharModalPedido()" class="w-full py-3 rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white font-bold text-sm transition-colors">
+                Fechar
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Catálogo com imagens fotográficas reais (Unsplash) e fallbacks limpos
+        const produtos = [
+            {
+                id: 1,
+                nome: "Cabo Flexível 2,5mm² Rolo 100m Azul",
+                categoria: "fios",
+                categoriaLabel: "Fios e Cabos",
+                preco: 189.90,
+                marca: "SIL Fios e Cabos",
+                especificacao: "750V • 100% Cobre • Antichama NBR NM 247-3",
+                imagem: "https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 2,
+                nome: "Cabo Flexível 4,0mm² Rolo 100m Preto",
+                categoria: "fios",
+                categoriaLabel: "Fios e Cabos",
+                preco: 298.50,
+                marca: "Prysmian",
+                especificacao: "750V • Circuitos de chuveiro e força",
+                imagem: "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 3,
+                nome: "Disjuntor DIN Bipolar 32A Curva C",
+                categoria: "protecao",
+                categoriaLabel: "Proteção DIN",
+                preco: 42.90,
+                marca: "Schneider Electric",
+                especificacao: "Linha Easy9 • Interrupção 3kA",
+                imagem: "https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 4,
+                nome: "Interruptor Diferencial (IDR) 40A 30mA",
+                categoria: "protecao",
+                categoriaLabel: "Proteção DIN",
+                preco: 134.00,
+                marca: "WEG",
+                especificacao: "Bipolar • Proteção contra choque elétrico",
+                imagem: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 5,
+                nome: "Quadro de Distribuição Embutir 24 Polos",
+                categoria: "protecao",
+                categoriaLabel: "Quadros",
+                preco: 118.90,
+                marca: "Tigre",
+                especificacao: "Porta branca • Acompanha barramento neutro/terra",
+                imagem: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 6,
+                nome: "Painel Plafon LED Embutir 24W 4000K",
+                categoria: "iluminacao",
+                categoriaLabel: "Iluminação",
+                preco: 34.50,
+                marca: "Ourolux",
+                especificacao: "Luz Neutra • Bivolt • Corpo em alumínio",
+                imagem: "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 7,
+                nome: "Refletor LED Modular 100W IP66",
+                categoria: "iluminacao",
+                categoriaLabel: "Iluminação",
+                preco: 89.90,
+                marca: "Avant",
+                especificacao: "Uso externo • Proteção contra chuva e poeira",
+                imagem: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 8,
+                nome: "Conjunto Tomada Dupla 20A + Placa 4x2",
+                categoria: "acabamento",
+                categoriaLabel: "Acabamento",
+                preco: 22.90,
+                marca: "Tramontina Liz",
+                especificacao: "Termoplástico branco • Bornes de aperto rápido",
+                imagem: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 9,
+                nome: "Interruptor Inteligente Wi-Fi 3 Teclas",
+                categoria: "acabamento",
+                categoriaLabel: "Automação",
+                preco: 94.90,
+                marca: "Ekaza",
+                especificacao: "Exige neutro • Compatível Alexa e Google",
+                imagem: "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 10,
+                nome: "Alicate Amperímetro Digital True RMS",
+                categoria: "ferramentas",
+                categoriaLabel: "Instrumentos",
+                preco: 169.00,
+                marca: "Minipa",
+                especificacao: "ET-3200A • Medição até 1000A AC e tensão",
+                imagem: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 11,
+                nome: "Jogo Alicates Isolados 1000V VDE (3 Peças)",
+                categoria: "ferramentas",
+                categoriaLabel: "Ferramentas",
+                preco: 149.90,
+                marca: "Gedore",
+                especificacao: "Certificação IEC 60900 / NR-10",
+                imagem: "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=600&q=80"
+            },
+            {
+                id: 12,
+                nome: "DPS Protetor contra Surtos 275V 20kA",
+                categoria: "protecao",
+                categoriaLabel: "Proteção DIN",
+                preco: 48.50,
+                marca: "Clamper",
+                especificacao: "VCL Slim Classe II • Sinalização de status",
+                imagem: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80"
+            }
+        ];
+
+        let categoriaAtual = 'todos';
+        let carrinho = [];
+        let tensaoSimulador = 220;
+
+        function formatarMoeda(valor) {
+            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function mostrarToast(mensagem) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-lg bg-zinc-950 text-white shadow-lg text-xs sm:text-sm font-medium transform transition-all duration-200 translate-y-2 opacity-0';
+            toast.innerHTML = `
+                <i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                <span>${mensagem}</span>
+            `;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 250);
+            }, 2800);
+        }
+
+        function renderizarProdutos(lista) {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-products');
+            grid.innerHTML = '';
+
+            if (lista.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            lista.forEach(prod => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-xl border border-zinc-200 overflow-hidden hover:border-zinc-400 transition-colors flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="relative bg-zinc-100 aspect-[4/3] overflow-hidden border-b border-zinc-100">
+                            <img 
+                                src="${prod.imagem}" 
+                                alt="${prod.nome}" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/500x360/f4f4f5/18181b?text=Material+Eletrico';"
+                                class="w-full h-full object-cover"
+                            >
+                            <span class="absolute top-2.5 left-2.5 bg-white/95 text-zinc-800 border border-zinc-200 text-[11px] font-semibold px-2 py-0.5 rounded-md">
+                                ${prod.categoriaLabel}
+                            </span>
+                        </div>
+                        <div class="p-4">
+                            <p class="text-[11px] font-bold text-zinc-400 uppercase tracking-wider">${prod.marca}</p>
+                            <h3 class="font-display font-bold text-zinc-950 text-sm sm:text-base leading-snug mt-0.5 mb-1.5">${prod.nome}</h3>
+                            <p class="text-xs text-zinc-500 leading-relaxed">${prod.especificacao}</p>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4 pt-3 border-t border-zinc-100">
+                        <div class="flex items-baseline justify-between mb-3">
+                            <span class="font-display text-lg font-extrabold text-zinc-950">${formatarMoeda(prod.preco)}</span>
+                            <span class="text-[11px] text-emerald-700 font-semibold">Em estoque</span>
+                        </div>
+                        <button onclick="adicionarAoCarrinho(${prod.id})" class="w-full py-2.5 px-3 rounded-lg bg-zinc-950 hover:bg-amber-500 text-white hover:text-zinc-950 font-bold text-xs transition-colors flex items-center justify-center gap-1.5">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            Adicionar à Lista
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        function selecionarCategoria(cat) {
+            categoriaAtual = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn active bg-zinc-950 text-white px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors';
+                } else {
+                    btn.className = 'cat-btn bg-zinc-100 text-zinc-700 hover:bg-zinc-200 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors';
+                }
+            });
+            filtrarProdutos();
+        }
+
+        function filtrarProdutos() {
+            const termo = document.getElementById('search-input').value.toLowerCase().trim();
+            const filtrados = produtos.filter(p => {
+                const matchCat = categoriaAtual === 'todos' || p.categoria === categoriaAtual;
+                const matchTexto = p.nome.toLowerCase().includes(termo) || 
+                                   p.marca.toLowerCase().includes(termo) || 
+                                   p.especificacao.toLowerCase().includes(termo);
+                return matchCat && matchTexto;
+            });
+            renderizarProdutos(filtrados);
+        }
+
+        function adicionarAoCarrinho(id) {
+            const produto = produtos.find(p => p.id === id);
+            if (!produto) return;
+
+            const itemExistente = carrinho.find(item => item.id === id);
+            if (itemExistente) {
+                itemExistente.quantidade += 1;
+            } else {
+                carrinho.push({ ...produto, quantidade: 1 });
+            }
+
+            atualizarCarrinhoUI();
+            mostrarToast(`Adicionado: ${produto.nome}`);
+        }
+
+        function alterarQuantidade(id, delta) {
+            const index = carrinho.findIndex(item => item.id === id);
+            if (index === -1) return;
+
+            carrinho[index].quantidade += delta;
+            if (carrinho[index].quantidade <= 0) {
+                carrinho.splice(index, 1);
+            }
+            atualizarCarrinhoUI();
+        }
+
+        function atualizarCarrinhoUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const shippingEl = document.getElementById('cart-shipping');
+            const totalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            const totalItens = carrinho.reduce((acc, item) => acc + item.quantidade, 0);
+            badge.textContent = totalItens;
+
+            if (carrinho.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 space-y-2">
+                        <p class="font-bold text-zinc-800 text-sm">Sua lista de compras está vazia</p>
+                        <p class="text-xs text-zinc-500 max-w-xs mx-auto">Adicione cabos, disjuntores ou luminárias do catálogo para calcular o total do pedido.</p>
+                    </div>
+                `;
+                subtotalEl.textContent = 'R$ 0,00';
+                shippingEl.textContent = 'R$ 0,00';
+                totalEl.textContent = 'R$ 0,00';
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            container.innerHTML = '';
+            let subtotal = 0;
+
+            carrinho.forEach(item => {
+                const totalItem = item.preco * item.quantidade;
+                subtotal += totalItem;
+
+                const div = document.createElement('div');
+                div.className = 'flex items-center justify-between gap-3 bg-zinc-50 p-3 rounded-xl border border-zinc-200';
+                div.innerHTML = `
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-xs sm:text-sm font-bold text-zinc-900 truncate">${item.nome}</h4>
+                        <p class="text-xs text-zinc-500">${formatarMoeda(item.preco)} un. • <strong class="text-zinc-900">${formatarMoeda(totalItem)}</strong></p>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white border border-zinc-300 rounded-lg p-1">
+                        <button onclick="alterarQuantidade(${item.id}, -1)" aria-label="Diminuir" class="w-6 h-6 rounded hover:bg-zinc-100 flex items-center justify-center font-bold text-zinc-700 text-xs">-</button>
+                        <span class="text-xs font-bold w-5 text-center">${item.quantidade}</span>
+                        <button onclick="alterarQuantidade(${item.id}, 1)" aria-label="Aumentar" class="w-6 h-6 rounded hover:bg-zinc-100 flex items-center justify-center font-bold text-zinc-700 text-xs">+</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+
+            const frete = subtotal >= 350 ? 0 : 25.00;
+            const totalGeral = subtotal + frete;
+
+            subtotalEl.textContent = formatarMoeda(subtotal);
+            shippingEl.textContent = frete === 0 ? 'Grátis' : formatarMoeda(frete);
+            totalEl.textContent = formatarMoeda(totalGeral);
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                drawer.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                drawer.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function finalizarPedido() {
+            if (carrinho.length === 0) return;
+
+            const nome = document.getElementById('cart-nome').value.trim();
+            const documento = document.getElementById('cart-documento').value.trim();
+            const telefone = document.getElementById('cart-telefone').value.trim();
+            const email = document.getElementById('cart-email').value.trim();
+            const endereco = document.getElementById('cart-endereco').value.trim();
+            const pagamento = document.getElementById('cart-pagamento').value;
+
+            if (!nome || !documento || !telefone || !email || !endereco) {
+                mostrarToast('Preencha todos os seus dados (nome, CPF/CNPJ, contato e endereço).');
+                return;
+            }
+
+            const numeroPedido = `#VM-${Math.floor(1000 + Math.random() * 9000)}`;
+            document.getElementById('modal-title').textContent = 'Pedido de Materiais Enviado';
+            document.getElementById('modal-description').innerHTML = `O pedido <strong class="text-zinc-950">${numeroPedido}</strong> de <strong class="text-zinc-950">${nome}</strong> já está na fila de separação.`;
+
+            const summaryBox = document.getElementById('order-summary-box');
+            let htmlResumo = `
+                <div class="pb-2 mb-2 border-b border-zinc-200 space-y-0.5 text-zinc-600">
+                    <div><strong class="text-zinc-900">Cliente:</strong> ${nome} (${documento})</div>
+                    <div><strong class="text-zinc-900">Contato:</strong> ${telefone} • ${email}</div>
+                    <div><strong class="text-zinc-900">Entrega:</strong> ${endereco}</div>
+                    <div><strong class="text-zinc-900">Forma:</strong> ${pagamento}</div>
+                </div>
+            `;
+            let total = 0;
+
+            carrinho.forEach(item => {
+                const sub = item.preco * item.quantidade;
+                total += sub;
+                htmlResumo += `<div class="flex justify-between"><span>${item.quantidade}x ${item.nome}</span><strong>${formatarMoeda(sub)}</strong></div>`;
+            });
+            const frete = total >= 350 ? 0 : 25;
+            htmlResumo += `<div class="border-t border-zinc-200 pt-1.5 mt-1.5 flex justify-between font-bold text-zinc-950"><span>Total:</span><span>${formatarMoeda(total + frete)}</span></div>`;
+            summaryBox.innerHTML = htmlResumo;
+
+            toggleCart();
+            const modal = document.getElementById('order-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            carrinho = [];
+            document.getElementById('cart-nome').value = '';
+            document.getElementById('cart-documento').value = '';
+            document.getElementById('cart-telefone').value = '';
+            document.getElementById('cart-email').value = '';
+            document.getElementById('cart-endereco').value = '';
+            atualizarCarrinhoUI();
+        }
+
+        function preencherServicoOrcamento(servico) {
+            const select = document.getElementById('cliente-tipo');
+            select.value = servico;
+            document.getElementById('orcamento').scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('cliente-nome').focus();
+            }, 400);
+        }
+
+        function importarCarrinhoParaFormulario() {
+            if (carrinho.length === 0) {
+                mostrarToast('Sua lista de materiais está vazia no momento.');
+                return;
+            }
+            const campoDetalhes = document.getElementById('cliente-detalhes');
+            const linhas = carrinho.map(item => `- ${item.quantidade}x ${item.nome} (${formatarMoeda(item.preco * item.quantidade)})`);
+            const textoLista = `Lista de materiais selecionados no site:\n${linhas.join('\n')}`;
+
+            campoDetalhes.value = campoDetalhes.value.trim()
+                ? `${campoDetalhes.value.trim()}\n\n${textoLista}`
+                : textoLista;
+
+            mostrarToast('Itens da lista importados para o orçamento.');
+        }
+
+        function enviarSolicitacaoOrcamento(event) {
+            event.preventDefault();
+
+            const nome = document.getElementById('cliente-nome').value.trim();
+            const documento = document.getElementById('cliente-documento').value.trim();
+            const telefone = document.getElementById('cliente-telefone').value.trim();
+            const email = document.getElementById('cliente-email').value.trim();
+            const endereco = document.getElementById('cliente-endereco').value.trim();
+            const cidade = document.getElementById('cliente-cidade').value.trim();
+            const tipo = document.getElementById('cliente-tipo').value;
+            const pagamento = document.getElementById('cliente-pagamento').value;
+            const detalhes = document.getElementById('cliente-detalhes').value.trim();
+
+            const protocolo = `#ORC-${Math.floor(1000 + Math.random() * 9000)}`;
+            document.getElementById('modal-title').textContent = 'Pedido / Orçamento Registrado';
+            document.getElementById('modal-description').innerHTML = `Recebemos sua solicitação sob o protocolo <strong class="text-zinc-950">${protocolo}</strong>. Nossa equipe técnica analisará seus dados e retornará em breve.`;
+
+            const summaryBox = document.getElementById('order-summary-box');
+            summaryBox.innerHTML = `
+                <div class="space-y-1.5">
+                    <div><strong class="text-zinc-900">Cliente:</strong> ${nome} (${documento})</div>
+                    <div><strong class="text-zinc-900">Telefone:</strong> ${telefone}</div>
+                    <div><strong class="text-zinc-900">E-mail:</strong> ${email}</div>
+                    <div><strong class="text-zinc-900">Endereço:</strong> ${endereco} — ${cidade}</div>
+                    <div><strong class="text-zinc-900">Solicitação:</strong> ${tipo}</div>
+                    <div><strong class="text-zinc-900">Pagamento:</strong> ${pagamento}</div>
+                    <div class="pt-1.5 border-t border-zinc-200">
+                        <strong class="text-zinc-900 block mb-0.5">Detalhes enviados:</strong>
+                        <p class="whitespace-pre-line text-zinc-600">${detalhes}</p>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('order-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            document.getElementById('quote-form').reset();
+        }
+
+        function fecharModalPedido() {
+            const modal = document.getElementById('order-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function setTensao(volts) {
+            tensaoSimulador = volts;
+            const btn127 = document.getElementById('btn-127v');
+            const btn220 = document.getElementById('btn-220v');
+
+            if (volts === 127) {
+                btn127.className = 'py-2.5 rounded-lg border border-zinc-950 bg-zinc-950 text-white font-semibold text-xs transition-colors';
+                btn220.className = 'py-2.5 rounded-lg border border-zinc-300 bg-white text-zinc-600 font-semibold text-xs transition-colors';
+            } else {
+                btn220.className = 'py-2.5 rounded-lg border border-zinc-950 bg-zinc-950 text-white font-semibold text-xs transition-colors';
+                btn127.className = 'py-2.5 rounded-lg border border-zinc-300 bg-white text-zinc-600 font-semibold text-xs transition-colors';
+            }
+            calcularCircuito();
+        }
+
+        function calcularCircuito() {
+            const watts = parseFloat(document.getElementById('calc-watts').value) || 0;
+            const corrente = watts / tensaoSimulador;
+
+            const disjuntores = [10, 16, 20, 25, 32, 40, 50, 63, 70, 80, 100];
+            const disjuntorEscolhido = disjuntores.find(d => d >= corrente * 1.1) || 'Acima de 100';
+
+            let cabo = '1,5 mm²';
+            if (corrente > 15 && corrente <= 21) cabo = '2,5 mm²';
+            else if (corrente > 21 && corrente <= 28) cabo = '4,0 mm²';
+            else if (corrente > 28 && corrente <= 36) cabo = '6,0 mm²';
+            else if (corrente > 36 && corrente <= 50) cabo = '10,0 mm²';
+            else if (corrente > 50 && corrente <= 68) cabo = '16,0 mm²';
+            else if (corrente > 68) cabo = '25,0 mm² ou maior';
+
+            document.getElementById('res-corrente').textContent = `${corrente.toFixed(1)} A`;
+            document.getElementById('res-disjuntor').textContent = `${disjuntorEscolhido}A Curva C`;
+            document.getElementById('res-cabo').textContent = cabo;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderizarProdutos(produtos);
+            atualizarCarrinhoUI();
+            calcularCircuito();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
+```
